@@ -26,25 +26,27 @@
   .bar .tag{color:var(--muted)}
 
   /* hero */
-  .hero{padding:46px 0 10px;text-align:center}
-  .rec{display:inline-flex;align-items:center;gap:7px;color:var(--muted);margin-bottom:26px}
+  .hero{padding:6px 0 0;text-align:center}
+  .rec{display:inline-flex;align-items:center;gap:7px;color:var(--muted);margin-bottom:10px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);display:inline-block;
     box-shadow:0 0 0 0 rgba(255,90,31,.55);animation:p 1.8s infinite}
   @keyframes p{0%{box-shadow:0 0 0 0 rgba(255,90,31,.5)}70%{box-shadow:0 0 0 9px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
   .soldout{font-family:'Anton',sans-serif;font-weight:400;line-height:.9;letter-spacing:.005em;
-    font-size:clamp(78px,23vw,140px);text-transform:uppercase}
-  .soldout .b{display:block;color:var(--cream)}
-  .soldout .o{display:block;color:var(--orange)}
-  .hsub{font-size:17px;color:var(--cream);margin:22px auto 0;max-width:420px;font-weight:500}
+    font-size:clamp(50px,15vw,84px);text-transform:uppercase}
+  .soldout .b{color:var(--cream)}
+  .soldout .o{color:var(--orange)}
+  .hsub{font-size:17px;color:var(--cream);margin:10px auto 0;max-width:420px;font-weight:500}
   .hsub b{font-weight:900}
   .hcheer{font-size:15px;color:var(--muted);margin:14px auto 0;max-width:430px}
 
-  .rule{height:1px;background:var(--line);margin:40px 0}
+  .rule{height:1px;background:var(--line);margin:18px 0}
 
   /* waitlist */
   .label{color:var(--orange)}
   h2{font-size:clamp(28px,8vw,38px);font-weight:900;line-height:1.02;letter-spacing:-.02em;margin:12px 0 0}
-  .lead{font-size:16px;color:var(--cream);margin-top:16px}
+  .lead{font-size:16px;color:var(--cream);margin-top:10px}
+  .backup{font-size:14px;text-align:center;color:var(--cream)}
+  .backup a,.err a{color:var(--orange);font-weight:700}
   .lead b{color:var(--cream)}
   .exc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:18px;
     font-size:14.5px;color:var(--cream)}
@@ -54,7 +56,7 @@
   ul.perks .k{color:var(--orange);font-weight:900;font-family:'JetBrains Mono',monospace;font-size:13px;margin-top:2px;flex:0 0 auto}
 
   /* form */
-  form{margin-top:30px;display:grid;gap:14px}
+  form{margin-top:18px;display:grid;gap:14px}
   .field{display:grid;gap:7px}
   .field label{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
   .field label .req{color:var(--orange)}
@@ -95,9 +97,8 @@
   <div class="wrap">
     <section class="hero">
       <div class="rec mono"><span class="dot"></span> Preventa cerrada</div>
-      <div class="soldout"><span class="b">SOLD</span><span class="o">OUT</span></div>
+      <div class="soldout"><span class="b">SOLD</span> <span class="o">OUT</span></div>
       <p class="hsub">ReAct enero 2027 se agotó <b>en tiempo récord</b>.</p>
-      <p class="hcheer">Gracias a quienes se la jugaron a tiempo. Nos vemos en el salón.</p>
     </section>
 
     <div class="rule"></div>
@@ -105,17 +106,7 @@
     <section>
       <div class="label mono">¿Te quedaste fuera?</div>
       <h2>Entra a la lista del siguiente&nbsp;ReAct.</h2>
-      <p class="lead">Vamos a abrir una nueva edición. Y no queremos que te vuelva a ganar la duda.</p>
-
-      <div class="exc">
-        <b>Solo quienes estén en esta lista</b> reciben el <b>precio preferencial</b> del próximo ReAct —por debajo del público— y el aviso antes que nadie. El cupo volverá a ser limitado.
-      </div>
-
-      <ul class="perks">
-        <li><span class="k">01</span><span>Avisamos <b>a ti primero</b> cuando abra la siguiente edición.</span></li>
-        <li><span class="k">02</span><span><b>Precio preferencial exclusivo de la lista</b>, más bajo que el del público.</span></li>
-        <li><span class="k">03</span><span>Lugar apartado antes de que se vuelva a llenar.</span></li>
-      </ul>
+      <p class="lead">Déjanos tus datos: <b>precio preferencial</b> y aviso antes que nadie.</p>
 
       <form id="f" novalidate>
         <div class="field">
@@ -157,14 +148,24 @@
         </div>
         <div class="err" id="err">Completa los campos marcados con *.</div>
         <button type="submit" id="btn">Quiero mi lugar en la lista</button>
+        <p class="backup">¿No te funciona? <a href="https://docs.google.com/forms/d/e/1FAIpQLSclM8SCy4G3NLIVm6eqcqWjJ5tZRmyheJNzcGQ0gt5LMawrMw/viewform">Regístrate aquí</a></p>
         <p class="fine">Solo la lista recibe el precio preferencial. Sin spam, sin reventa de tu dato.</p>
         <p class="legal">Tus datos serán tratados por Peak (Casa Morán) para avisarte del lanzamiento del próximo ReAct y enviarte el precio preferencial de la lista. No los compartimos con terceros. Al enviar, aceptas este uso.</p>
       </form>
 
       <div class="done" id="done">
         <div class="big">Estás<br>dentro.</div>
-        <p>Quedaste en la lista de espera de ReAct. Serás de los <b>primeros en recibir el precio preferencial</b> cuando abra la siguiente edición. Revisa tu WhatsApp y correo.</p>
+        <p>Quedaste en la lista de espera de ReAct. Serás de los <b>primeros en recibir el precio preferencial</b> cuando abra la siguiente edición. Te avisaremos por WhatsApp o correo.</p>
       </div>
+      <div class="exc">
+        <b>Solo quienes estén en esta lista</b> reciben el <b>precio preferencial</b> del próximo ReAct —por debajo del público— y el aviso antes que nadie. El cupo volverá a ser limitado.
+      </div>
+
+      <ul class="perks">
+        <li><span class="k">01</span><span>Avisamos <b>a ti primero</b> cuando abra la siguiente edición.</span></li>
+        <li><span class="k">02</span><span><b>Precio preferencial exclusivo de la lista</b>, más bajo que el del público.</span></li>
+        <li><span class="k">03</span><span>Lugar apartado antes de que se vuelva a llenar.</span></li>
+      </ul>
     </section>
   </div>
 
@@ -196,7 +197,7 @@
     const req = ['nombre','correo','whatsapp','ciudad','modalidad'];
     const missing = req.some(k => !String(data[k]||'').trim());
     const emailOk = /.+@.+\..+/.test(String(data.correo||''));
-    if (missing || !emailOk){ err.style.display='block'; return; }
+    if (missing || !emailOk){ err.textContent='Completa los campos marcados con * y revisa tu correo.'; err.style.display='block'; err.scrollIntoView({behavior:'smooth',block:'center'}); return; }
     err.style.display='none';
     btn.disabled = true; btn.textContent = 'Guardando…';
 
@@ -208,10 +209,16 @@
       done.classList.add('show');
       done.scrollIntoView({behavior:'smooth', block:'center'});
     };
-    fetch(GFORM, {method:'POST', mode:'no-cors', body: params})
-      .then(finish)
-      .catch(finish);
-    setTimeout(finish, 1500);
+    const fail = () => {
+      btn.disabled = false; btn.textContent = 'Intentar de nuevo';
+      err.innerHTML = 'No pudimos guardar tu registro. Intenta de nuevo o <a href="https://docs.google.com/forms/d/e/1FAIpQLSclM8SCy4G3NLIVm6eqcqWjJ5tZRmyheJNzcGQ0gt5LMawrMw/viewform">regístrate aquí</a>.';
+      err.style.display = 'block';
+    };
+    const ctl = window.AbortController ? new AbortController() : null;
+    const t = setTimeout(() => { if (ctl) ctl.abort(); else fail(); }, 12000);
+    fetch(GFORM, {method:'POST', mode:'no-cors', body: params, signal: ctl ? ctl.signal : undefined})
+      .then(() => { clearTimeout(t); finish(); })
+      .catch(() => { clearTimeout(t); fail(); });
   });
 })();
 </script>
